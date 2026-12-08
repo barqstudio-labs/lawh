@@ -9,12 +9,16 @@
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="lawh.css">
   <script src="nawa.js" defer></script>
 </head>
 <body>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+  </svg>
+
   <header class="k-top">
     <div class="k-brand">
       <svg class="k-logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
@@ -39,9 +43,8 @@
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21V9M7 14l5-5 5 5M4 3h16"/></svg>
         <span class="l-icon-text">استيراد</span>
       </button>
-      <button class="l-icon" type="button" data-theme-toggle aria-pressed="false" aria-label="تبديل المظهر" title="المظهر">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
-        <span class="l-icon-text k-ghost-label">المظهر</span>
+      <button class="l-icon" type="button" data-theme-toggle aria-pressed="false" aria-label="الوضع الليلي" title="المظهر">
+        <svg class="l-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"></use></svg>
       </button>
     </div>
   </header>
