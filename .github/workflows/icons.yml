@@ -29,7 +29,16 @@ jobs:
           git add icon-192.png icon-512.png apple-touch-icon.png
           if git diff --cached --quiet; then
             echo "icons unchanged"
-          else
-            git commit -m "Generate PNG icons from icon.svg"
-            git push
+            exit 0
           fi
+          git commit -m "Generate PNG icons from icon.svg"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then
+              echo "icons pushed"
+              exit 0
+            fi
+            sleep 6
+          done
+          echo "could not push icons"
+          exit 1
