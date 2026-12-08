@@ -76,3 +76,14 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
   .l-board .l-col { display: none; }
   .l-board .l-col.is-active { display: flex; }
 }
+
+/* body fills the viewport so the footer sits at the bottom */
+body { min-height: 100dvh; display: flex; flex-direction: column; }
+.l-main { flex: 1 0 auto; width: 100%; }
+.k-footer { margin-top: auto; }
+.l-icon-svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.l-card-bar-end { justify-content: flex-start; margin-top: 2px; }
+.l-danger-mini { color: #a32b2b; border-color: transparent; opacity: .85; }
+@media (max-width: 780px) {
+  .l-switch button { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; padding: 8px 8px; }
+}
