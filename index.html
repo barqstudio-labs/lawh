@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>كاتِب — تعلّم الطباعة بالعربية</title>
+  <meta name="description" content="تعلّم الطباعة بالعربية على الكيبورد: دروس متدرّجة من الحروف إلى الجُمل، مع قياس السرعة والدقة ومواضع الأصابع. يعمل بدون إنترنت.">
+  <meta name="theme-color" content="#6d3fa8">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="katib.css">
+  <script src="nawa.js" defer></script>
+</head>
+<body>
+  <header class="k-top">
+    <div class="k-brand">
+      <svg class="k-logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+        <rect width="512" height="512" rx="112" fill="currentColor"/>
+        <rect x="96" y="176" width="320" height="184" rx="28" fill="#f5f1ea"/>
+        <g fill="currentColor">
+          <rect x="132" y="212" width="40" height="34" rx="8"/>
+          <rect x="188" y="212" width="40" height="34" rx="8"/>
+          <rect x="244" y="212" width="40" height="34" rx="8"/>
+          <rect x="300" y="212" width="40" height="34" rx="8"/>
+          <rect x="356" y="212" width="24" height="34" rx="8"/>
+          <rect x="132" y="262" width="248" height="34" rx="8"/>
+        </g>
+      </svg>
+      <div class="k-brand-text">
+        <b>كاتِب</b>
+        <small>تعلّم الطباعة بالعربية</small>
+      </div>
+    </div>
+    <button class="k-ghost" type="button" data-theme-toggle aria-pressed="false">
+      <span class="k-ghost-label">المظهر</span>
+    </button>
+  </header>
+
+  <main class="k-main">
+    <section id="k-home" class="k-view">
+      <div class="k-hero">
+        <h1>اكتب بالعربية بسرعة وبلا نظر إلى الكيبورد</h1>
+        <p>دروس قصيرة تبدأ بالحروف وتنتهي بالجُمل. كل تمرين يقيس سرعتك ودقتك ويحفظ أفضل نتيجة لك على جهازك، بدون حساب وبدون إنترنت.</p>
+        <div class="k-hero-actions">
+          <button id="k-start" class="k-primary" type="button">ابدأ التمرين</button>
+          <button id="k-free" class="k-secondary" type="button">تمرين حر</button>
+        </div>
+      </div>
+
+      <div class="k-stats" id="k-home-stats">
+        <div class="k-stat"><span class="k-stat-value" id="k-best-speed">٠</span><span class="k-stat-label">أفضل سرعة (كلمة/دقيقة)</span></div>
+        <div class="k-stat"><span class="k-stat-value" id="k-avg-acc">٠٪</span><span class="k-stat-label">متوسط الدقة</span></div>
+        <div class="k-stat"><span class="k-stat-value" id="k-done-count">٠</span><span class="k-stat-label">دروس مكتملة</span></div>
+        <div class="k-stat"><span class="k-stat-value" id="k-streak">٠</span><span class="k-stat-label">أيام متتابعة</span></div>
+      </div>
+
+      <nav class="k-tabs" id="k-tabs" aria-label="مراحل التعلّم"></nav>
+      <div class="k-lessons" id="k-lessons"></div>
+
+      <details class="k-help">
+        <summary>كيف يعمل التطبيق؟</summary>
+        <ul>
+          <li>اكتب النص الظاهر حرفًا حرفًا. الحرف الحالي ملوّن، والخطأ يظهر بالأحمر.</li>
+          <li>السرعة تُحسب بالكلمات في الدقيقة (كل ٥ حروف = كلمة)، والدقة بنسبة الحروف الصحيحة.</li>
+          <li>لوحة المفاتيح أسفل التمرين تُظهر الإصبع المسؤول عن الحرف التالي.</li>
+          <li>كل شيء يعمل على جهازك: لا تسجيل، ولا إرسال لأي بيانات.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="k-practice" class="k-view" hidden>
+      <div class="k-practice-bar">
+        <button id="k-back" class="k-ghost" type="button">رجوع</button>
+        <div class="k-progress" aria-hidden="true"><span id="k-progress-fill"></span></div>
+        <span class="k-lesson-name" id="k-lesson-name"></span>
+      </div>
+
+      <div class="k-target" id="k-target" aria-live="off"></div>
+
+      <div class="k-live" aria-live="polite">
+        <div class="k-live-item"><b id="k-speed">٠</b><span>كلمة/دقيقة</span></div>
+        <div class="k-live-item"><b id="k-acc">١٠٠٪</b><span>الدقة</span></div>
+        <div class="k-live-item"><b id="k-time">٠٠:٠٠</b><span>الوقت</span></div>
+        <div class="k-live-item"><b id="k-errors">٠</b><span>الأخطاء</span></div>
+      </div>
+
+      <div class="k-board" id="k-board" aria-hidden="true"></div>
+      <p class="k-fingers" id="k-fingers"></p>
+    </section>
+
+    <section id="k-result" class="k-view" hidden>
+      <div class="k-card k-result-card">
+        <h2 id="k-result-title">انتهى التمرين</h2>
+        <div class="k-result-grid">
+          <div><b id="k-r-speed">٠</b><span>كلمة/دقيقة</span></div>
+          <div><b id="k-r-acc">٠٪</b><span>الدقة</span></div>
+          <div><b id="k-r-time">٠٠:٠٠</b><span>الوقت</span></div>
+          <div><b id="k-r-errors">٠</b><span>الأخطاء</span></div>
+        </div>
+        <p class="k-result-note" id="k-r-note"></p>
+        <div class="k-hero-actions">
+          <button id="k-again" class="k-secondary" type="button">أعد التمرين</button>
+          <button id="k-next" class="k-primary" type="button">التمرين التالي</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="k-footer">
+    <span>كاتِب — يعمل بدون إنترنت، وكل نتائجك محفوظة على جهازك.</span>
+    <a href="#k-home" id="k-home-link">الرئيسية</a>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
