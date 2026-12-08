@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>كاتِب — تعلّم الطباعة بالعربية</title>
-  <meta name="description" content="تعلّم الطباعة بالعربية على الكيبورد: دروس متدرّجة من الحروف إلى الجُمل، مع قياس السرعة والدقة ومواضع الأصابع. يعمل بدون إنترنت.">
-  <meta name="theme-color" content="#6d3fa8">
+  <title>لَوح — لوحة مهام بسيطة تعمل بدون إنترنت</title>
+  <meta name="description" content="لوحة مهام على طريقة كانبان: أعمدة وبطاقات، تعديل في المكان، حفظ تلقائي على جهازك. عربي بالكامل ويعمل بدون إنترنت وبدون حساب.">
+  <meta name="theme-color" content="#0f766e">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="katib.css">
+  <link rel="stylesheet" href="lawh.css">
   <script src="nawa.js" defer></script>
 </head>
 <body>
@@ -18,101 +19,60 @@
     <div class="k-brand">
       <svg class="k-logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
         <rect width="512" height="512" rx="112" fill="currentColor"/>
-        <rect x="96" y="176" width="320" height="184" rx="28" fill="#f5f1ea"/>
-        <g fill="currentColor">
-          <rect x="132" y="212" width="40" height="34" rx="8"/>
-          <rect x="188" y="212" width="40" height="34" rx="8"/>
-          <rect x="244" y="212" width="40" height="34" rx="8"/>
-          <rect x="300" y="212" width="40" height="34" rx="8"/>
-          <rect x="356" y="212" width="24" height="34" rx="8"/>
-          <rect x="132" y="262" width="248" height="34" rx="8"/>
+        <g fill="#f5f1ea">
+          <rect x="88" y="120" width="104" height="272" rx="18"/>
+          <rect x="204" y="120" width="104" height="196" rx="18"/>
+          <rect x="320" y="120" width="104" height="232" rx="18"/>
         </g>
       </svg>
       <div class="k-brand-text">
-        <b>كاتِب</b>
-        <small>تعلّم الطباعة بالعربية</small>
+        <b>لَوح</b>
+        <small>لوحة مهام تعمل بدون إنترنت</small>
       </div>
     </div>
-    <button class="k-ghost" type="button" data-theme-toggle aria-pressed="false">
-      <span class="k-ghost-label">المظهر</span>
-    </button>
+    <div class="l-actions">
+      <button class="l-icon" type="button" data-export aria-label="تصدير اللوحة" title="تصدير">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+        <span class="l-icon-text">تصدير</span>
+      </button>
+      <button class="l-icon" type="button" data-import aria-label="استيراد لوحة" title="استيراد">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21V9M7 14l5-5 5 5M4 3h16"/></svg>
+        <span class="l-icon-text">استيراد</span>
+      </button>
+      <button class="l-icon" type="button" data-theme-toggle aria-pressed="false" aria-label="تبديل المظهر" title="المظهر">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+        <span class="l-icon-text k-ghost-label">المظهر</span>
+      </button>
+    </div>
   </header>
 
-  <main class="k-main">
-    <section id="k-home" class="k-view">
-      <div class="k-hero">
-        <h1>اكتب بالعربية بسرعة وبلا نظر إلى الكيبورد</h1>
-        <p>دروس قصيرة تبدأ بالحروف وتنتهي بالجُمل. كل تمرين يقيس سرعتك ودقتك ويحفظ أفضل نتيجة لك على جهازك، بدون حساب وبدون إنترنت.</p>
-        <div class="k-hero-actions">
-          <button id="k-start" class="k-primary" type="button">ابدأ التمرين</button>
-          <button id="k-free" class="k-secondary" type="button">تمرين حر</button>
-        </div>
-      </div>
-
-      <div class="k-stats" id="k-home-stats">
-        <div class="k-stat"><span class="k-stat-value" id="k-best-speed">٠</span><span class="k-stat-label">أفضل سرعة (كلمة/دقيقة)</span></div>
-        <div class="k-stat"><span class="k-stat-value" id="k-avg-acc">٠٪</span><span class="k-stat-label">متوسط الدقة</span></div>
-        <div class="k-stat"><span class="k-stat-value" id="k-done-count">٠</span><span class="k-stat-label">دروس مكتملة</span></div>
-        <div class="k-stat"><span class="k-stat-value" id="k-streak">٠</span><span class="k-stat-label">أيام متتابعة</span></div>
-      </div>
-
-      <nav class="k-tabs" id="k-tabs" aria-label="مراحل التعلّم"></nav>
-      <div class="k-lessons" id="k-lessons"></div>
-
-      <details class="k-help">
-        <summary>كيف يعمل التطبيق؟</summary>
-        <ul>
-          <li>اكتب النص الظاهر حرفًا حرفًا. الحرف الحالي ملوّن، والخطأ يظهر بالأحمر.</li>
-          <li>السرعة تُحسب بالكلمات في الدقيقة (كل ٥ حروف = كلمة)، والدقة بنسبة الحروف الصحيحة.</li>
-          <li>لوحة المفاتيح أسفل التمرين تُظهر الإصبع المسؤول عن الحرف التالي.</li>
-          <li>كل شيء يعمل على جهازك: لا تسجيل، ولا إرسال لأي بيانات.</li>
-        </ul>
-      </details>
-    </section>
-
-    <section id="k-practice" class="k-view" hidden>
-      <div class="k-practice-bar">
-        <button id="k-back" class="k-ghost" type="button">رجوع</button>
-        <div class="k-progress" aria-hidden="true"><span id="k-progress-fill"></span></div>
-        <span class="k-lesson-name" id="k-lesson-name"></span>
-      </div>
-
-      <div class="k-target" id="k-target" aria-live="off"></div>
-
-      <div class="k-live" aria-live="polite">
-        <div class="k-live-item"><b id="k-speed">٠</b><span>كلمة/دقيقة</span></div>
-        <div class="k-live-item"><b id="k-acc">١٠٠٪</b><span>الدقة</span></div>
-        <div class="k-live-item"><b id="k-time">٠٠:٠٠</b><span>الوقت</span></div>
-        <div class="k-live-item"><b id="k-errors">٠</b><span>الأخطاء</span></div>
-      </div>
-
-      <div class="k-board" id="k-board" aria-hidden="true"></div>
-      <p class="k-fingers" id="k-fingers"></p>
-    </section>
-
-    <section id="k-result" class="k-view" hidden>
-      <div class="k-card k-result-card">
-        <h2 id="k-result-title">انتهى التمرين</h2>
-        <div class="k-result-grid">
-          <div><b id="k-r-speed">٠</b><span>كلمة/دقيقة</span></div>
-          <div><b id="k-r-acc">٠٪</b><span>الدقة</span></div>
-          <div><b id="k-r-time">٠٠:٠٠</b><span>الوقت</span></div>
-          <div><b id="k-r-errors">٠</b><span>الأخطاء</span></div>
-        </div>
-        <p class="k-result-note" id="k-r-note"></p>
-        <div class="k-hero-actions">
-          <button id="k-again" class="k-secondary" type="button">أعد التمرين</button>
-          <button id="k-next" class="k-primary" type="button">التمرين التالي</button>
-        </div>
-      </div>
-    </section>
+  <main class="k-main l-main">
+    <div class="l-head">
+      <h1>لوحتك</h1>
+      <p class="l-hint">كل تغيير بيتحفظ على جهازك لحظيًا. مفيش حساب ومفيش إنترنت.</p>
+    </div>
+    <div class="l-switch" id="colSwitch" role="tablist" aria-label="اختيار العمود"></div>
+    <div class="l-board" id="board" aria-label="أعمدة اللوحة"></div>
+    <p class="l-empty" id="empty" hidden>مفيش بطاقات لسه. ابدأ بإضافة بطاقة في أي عمود.</p>
   </main>
 
-  <footer class="k-footer">
-    <span>كاتِب — يعمل بدون إنترنت، وكل نتائجك محفوظة على جهازك.</span>
-    <a href="#k-home" id="k-home-link">الرئيسية</a>
-  </footer>
+  <footer class="k-footer">لَوح — يعمل بدون إنترنت. بياناتك على جهازك فقط.</footer>
 
+  <dialog class="l-sheet" id="sheet">
+    <form method="dialog" class="l-sheet-form">
+      <label class="l-label" for="cardTitle">عنوان البطاقة</label>
+      <input class="l-input" id="cardTitle" name="title" autocomplete="off" required maxlength="120">
+      <label class="l-label" for="cardNote">تفاصيل (اختياري)</label>
+      <textarea class="l-input l-textarea" id="cardNote" name="note" rows="4" maxlength="2000"></textarea>
+      <div class="l-sheet-actions">
+        <button class="k-primary" value="save" type="submit">حفظ</button>
+        <button class="k-secondary" value="cancel" type="button" data-cancel>إلغاء</button>
+        <button class="k-ghost l-danger" value="delete" type="button" data-delete>حذف البطاقة</button>
+      </div>
+    </form>
+  </dialog>
+
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
   <script src="app.js" defer></script>
 </body>
 </html>
