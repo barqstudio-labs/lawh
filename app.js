@@ -2,6 +2,13 @@
   'use strict';
   var KEY = 'lawh.v1';
   var AR = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); };
+  function cardCount(n) {
+    if (n === 0) return 'لا بطاقات';
+    if (n === 1) return 'بطاقة واحدة';
+    if (n === 2) return 'بطاقتان';
+    if (n <= 10) return AR(n) + ' بطاقات';
+    return AR(n) + ' بطاقة';
+  }
 
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
@@ -58,7 +65,7 @@
       name.textContent = col.name;
       var count = document.createElement('span');
       count.className = 'l-count';
-      count.textContent = AR(col.cards.length) + ' بطاقة';
+      count.textContent = cardCount(col.cards.length);
       top.appendChild(name);
       top.appendChild(count);
 
@@ -88,16 +95,21 @@
         right.setAttribute('aria-label', 'نقل إلى العمود التالي');
         if (ci === 0) left.disabled = true;
         if (ci === state.cols.length - 1) right.disabled = true;
+        bar.appendChild(edit);
+        bar.appendChild(left);
+        bar.appendChild(right);
+        el.appendChild(bar);
+
+        var bar2 = document.createElement('div');
+        bar2.className = 'l-card-bar l-card-bar-end';
         var del = mini('حذف', function () {
           if (confirm('تحذف البطاقة «' + card.title + '»؟')) {
             col.cards.splice(i, 1); save(); render();
           }
         });
-        bar.appendChild(edit);
-        bar.appendChild(left);
-        bar.appendChild(right);
-        bar.appendChild(del);
-        el.appendChild(bar);
+        del.className = 'l-mini l-danger-mini';
+        bar2.appendChild(del);
+        el.appendChild(bar2);
         cards.appendChild(el);
       });
 
@@ -202,13 +214,6 @@
       file.value = '';
     };
     reader.readAsText(f);
-  });
-
-  var theme = document.querySelector('[data-theme-toggle]');
-  if (theme) theme.addEventListener('click', function () {
-    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
-    theme.setAttribute('aria-pressed', String(!dark));
   });
 
   render();
