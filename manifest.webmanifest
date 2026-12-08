@@ -1,0 +1,15 @@
+{
+  "name": "لَوح — لوحة مهام بدون إنترنت",
+  "short_name": "لَوح",
+  "description": "لوحة مهام على طريقة كانبان: أعمدة وبطاقات، حفظ تلقائي على جهازك، بدون حساب وبدون إنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ee",
+  "theme_color": "#0f766e",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
