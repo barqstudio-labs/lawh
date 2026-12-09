@@ -76,6 +76,16 @@
     </form>
   </dialog>
 
+  <dialog class="l-sheet" id="confirm">
+    <form method="dialog" class="l-sheet-form">
+      <p class="l-confirm" id="confirmText"></p>
+      <div class="l-sheet-actions">
+        <button class="k-primary" value="yes" type="submit" data-confirm-yes>احذف</button>
+        <button class="k-secondary" value="no" type="button" data-confirm-no>إلغاء</button>
+      </div>
+    </form>
+  </dialog>
+
   <input type="file" id="importFile" accept="application/json,.json" hidden>
   <script src="app.js" defer></script>
 </body>
