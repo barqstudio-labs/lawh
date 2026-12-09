@@ -15,10 +15,7 @@
   function seed() {
     return {
       cols: [
-        { id: uid(), name: 'قائمة الانتظار', cards: [
-          { id: uid(), title: 'اكتب أول بطاقة', note: 'دوس «بطاقة جديدة» تحت، واكتب اللي محتاج تعمله.' },
-          { id: uid(), title: 'جرّب السحب بين الأعمدة', note: 'استخدم أسهم النقل على البطاقة.' }
-        ] },
+        { id: uid(), name: 'قائمة الانتظار', cards: [] },
         { id: uid(), name: 'قيد التنفيذ', cards: [] },
         { id: uid(), name: 'تم', cards: [] }
       ]
@@ -100,16 +97,13 @@
         bar.appendChild(right);
         el.appendChild(bar);
 
-        var bar2 = document.createElement('div');
-        bar2.className = 'l-card-bar l-card-bar-end';
         var del = mini('حذف', function () {
-          if (confirm('تحذف البطاقة «' + card.title + '»؟')) {
+          askConfirm('تحذف البطاقة «' + card.title + '»؟', function () {
             col.cards.splice(i, 1); save(); render();
-          }
+          });
         });
         del.className = 'l-mini l-danger-mini';
-        bar2.appendChild(del);
-        el.appendChild(bar2);
+        bar.appendChild(del);
         cards.appendChild(el);
       });
 
@@ -138,6 +132,38 @@
     var total = state.cols.reduce(function (a, c) { return a + c.cards.length; }, 0);
     emptyMsg.hidden = total > 0;
   }
+
+  var confirmEl = document.getElementById('confirm');
+  var confirmTextEl = document.getElementById('confirmText');
+  var confirmYesBtn = confirmEl.querySelector('[data-confirm-yes]');
+  var confirmNoBtn = confirmEl.querySelector('[data-confirm-no]');
+  var confirmAction = null;
+
+  function askConfirm(text, onYes, yesLabel, noLabel) {
+    confirmTextEl.textContent = text;
+    confirmAction = typeof onYes === 'function' ? onYes : null;
+    confirmYesBtn.hidden = !confirmAction;
+    confirmYesBtn.textContent = yesLabel || 'احذف';
+    confirmNoBtn.textContent = noLabel || 'إلغاء';
+    if (typeof confirmEl.showModal === 'function') confirmEl.showModal();
+    else confirmEl.setAttribute('open', '');
+  }
+
+  function closeConfirm() {
+    confirmAction = null;
+    if (typeof confirmEl.close === 'function') confirmEl.close();
+    else confirmEl.removeAttribute('open');
+  }
+
+  function showNotice(text) { askConfirm(text, null, '', 'حسناً'); }
+
+  confirmEl.querySelector('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var action = confirmAction;
+    closeConfirm();
+    if (action) action();
+  });
+  confirmNoBtn.addEventListener('click', closeConfirm);
 
   function mini(label, fn) {
     var b = document.createElement('button');
@@ -210,7 +236,7 @@
         var d = JSON.parse(String(reader.result));
         if (!d || !Array.isArray(d.cols)) throw new Error('bad');
         state = d; save(); render();
-      } catch (e) { alert('الملف مش صالح.'); }
+      } catch (e) { showNotice('الملف مش صالح. جرّب ملف JSON اتصدّر من لَوح.'); }
       file.value = '';
     };
     reader.readAsText(f);
