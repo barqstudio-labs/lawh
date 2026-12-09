@@ -1,6 +1,6 @@
 /* لَوح — طبقة التطبيق فوق نظام نَوى */
 :root {
-  --a-h: 172;
+  --a-h: 268;
   --a-c: 0.12;
   --a-l: 0.36;
   --l-radius: 16px;
@@ -12,7 +12,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 .k-logo { width: 40px; height: 40px; border-radius: 12px; color: var(--accent); flex: none; }
 .k-brand-text { display: flex; flex-direction: column; line-height: 1.2; }
 .k-brand-text b { font-size: 19px; font-weight: 600; }
-.k-brand-text small { color: var(--ink-soft, #6c6459); font-size: 12px; }
+.k-brand-text small { color: var(--ink-2); font-size: 12px; }
 .l-actions { display: flex; gap: 6px; flex-wrap: nowrap; justify-content: flex-end; flex: none; }
 .l-icon { display: inline-flex; align-items: center; gap: 6px; font: inherit; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; min-height: 40px; cursor: pointer; }
 .l-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
@@ -23,7 +23,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 .k-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
 .k-main { max-width: 1200px; margin: 0 auto; padding: clamp(14px, 3vw, 26px) clamp(12px, 3vw, 24px) 40px; }
 .l-head h1 { margin: 0 0 4px; font-size: clamp(20px, 3.4vw, 26px); font-weight: 600; }
-.l-hint { margin: 0 0 18px; color: var(--ink-soft, #6c6459); font-size: 13.5px; }
+.l-hint { margin: 0 0 18px; color: var(--ink-2); font-size: 13.5px; }
 .l-board { display: grid; grid-template-columns: repeat(3, minmax(240px, 1fr)); gap: 14px; align-items: start; }
 @media (max-width: 780px) {
   .l-board { display: block; }
@@ -33,25 +33,25 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 .l-col { background: var(--surface); border: 1px solid var(--line); border-radius: var(--l-radius); padding: 12px; display: flex; flex-direction: column; gap: 10px; min-height: 120px; }
 .l-col-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .l-col-name { font-weight: 600; font-size: 15px; margin: 0; }
-.l-count { font-size: 12px; color: var(--ink-soft, #6c6459); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; }
+.l-count { font-size: 12px; color: var(--ink-2); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; }
 .l-cards { display: flex; flex-direction: column; gap: 8px; }
 .l-card { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
 .l-card h3 { margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.5; }
-.l-card p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--ink-soft, #6c6459); white-space: pre-wrap; }
+.l-card p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); white-space: pre-wrap; }
 .l-card-bar { display: flex; gap: 4px; justify-content: flex-start; }
 .l-mini { font: inherit; font-size: 12.5px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 4px 10px; cursor: pointer; min-height: 32px; }
 .l-mini[disabled] { opacity: .38; cursor: default; }
-.l-add { font: inherit; border: 1px dashed var(--line-strong); background: transparent; color: var(--ink-soft, #6c6459); border-radius: 12px; padding: 9px; cursor: pointer; min-height: 40px; }
-.l-empty { text-align: center; color: var(--ink-soft, #6c6459); font-size: 13.5px; margin-top: 16px; }
+.l-add { font: inherit; border: 1px dashed var(--line-strong); background: transparent; color: var(--ink-2); border-radius: 12px; padding: 9px; cursor: pointer; min-height: 40px; }
+.l-empty { text-align: center; color: var(--ink-2); font-size: 13.5px; margin-top: 16px; }
 .l-sheet { border: 1px solid var(--line); border-radius: 18px; padding: 0; width: min(440px, 92vw); background: var(--surface); color: var(--ink); }
 .l-sheet::backdrop { background: rgba(20, 16, 28, .38); }
 .l-sheet-form { display: flex; flex-direction: column; gap: 8px; padding: 18px; }
-.l-label { font-size: 12.5px; color: var(--ink-soft, #6c6459); }
+.l-label { font-size: 12.5px; color: var(--ink-2); }
 .l-input { font: inherit; width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); }
 .l-textarea { resize: vertical; line-height: 1.7; }
 .l-sheet-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-.l-danger { color: #a32b2b; border-color: transparent; }
-.k-footer { text-align: center; color: var(--ink-soft, #6c6459); font-size: 12.5px; padding: 18px 12px 28px; }
+.l-danger { color: var(--danger); border-color: transparent; }
+.k-footer { text-align: center; color: var(--ink-2); font-size: 12.5px; padding: 18px 12px 28px; }
 
 @media (max-width: 560px) {
   .k-brand-text small { display: none; }
@@ -83,7 +83,7 @@ body { min-height: 100dvh; display: flex; flex-direction: column; }
 .k-footer { margin-top: auto; }
 .l-icon-svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .l-card-bar-end { justify-content: flex-start; margin-top: 2px; }
-.l-danger-mini { color: #a32b2b; border-color: transparent; opacity: .85; }
+.l-danger-mini { color: var(--danger); border-color: transparent; opacity: .85; }
 @media (max-width: 780px) {
   .l-switch button { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; padding: 8px 8px; }
 }
