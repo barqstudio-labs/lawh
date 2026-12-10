@@ -95,3 +95,6 @@ body { min-height: 100dvh; display: flex; flex-direction: column; }
 .k-top .k-brand-text b, .k-top .brand-name { font-size: 22px; }
 .l-col, .l-card, .l-sheet { border-radius: var(--r-md); }
 .l-col, .l-card { padding: var(--s-4); }
+
+/* تصحيح: شعار التطبيقات k-* عنصر <svg class="k-logo"> مش .brand-mark */
+.k-top .k-logo, .k-brand svg, .k-top .k-brand svg { display: none; }
