@@ -87,3 +87,11 @@ body { min-height: 100dvh; display: flex; flex-direction: column; }
 @media (max-width: 780px) {
   .l-switch button { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; padding: 8px 8px; }
 }
+
+/* ---------- تشريح الغلاف (مواصفة ٩ ديسمبر) — لوح ---------- */
+:root { --header-h: 72px; }
+.k-top { min-height: var(--header-h); padding-top: 12px; padding-bottom: 12px; }
+.k-top .k-mark, .k-top .brand-mark { display: none; }
+.k-top .k-brand-text b, .k-top .brand-name { font-size: 22px; }
+.l-col, .l-card, .l-sheet { border-radius: var(--r-md); }
+.l-col, .l-card { padding: var(--s-4); }
